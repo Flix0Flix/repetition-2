@@ -1,5 +1,7 @@
 import React from 'react'
 import Card from '../../components/Card'
+import Counter from '../../components/Counter'
+import GameList from '../../components/GameList'
 
 async function getData(){
   const res = await fetch("https://jsonplaceholder.typicode.com/posts?_limit=3")
@@ -15,15 +17,21 @@ type Post = {
 }
 
 export default async function Home() {
-  const posts:Post = await getData()
+  const posts: Post[] = await getData()
   const sortedPosts = posts.slice(0, 3)
   return (
     <div>
-      <Card title='repetitionsövning 1' desc='hej hej'/>
-      {sortedPosts.map(post=> (
+      <Card title='Repetitionsövning 1' desc='hej hej'/>
+
+      <div className="flex gap-6 flex-wrap p-6">
+        <Counter />
+        <GameList />
+      </div>
+
+      {sortedPosts.map(post => (
         <div key={post.id}>
           <h1>{post.title}</h1>
-          <p>{post.desc}</p>
+          <p>{post.body}</p>
         </div>
       ))}
     </div>
