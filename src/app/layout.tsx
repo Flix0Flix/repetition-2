@@ -1,0 +1,38 @@
+import type { Metadata } from 'next'
+import { Geist, Geist_Mono } from 'next/font/google'
+import './globals.css'
+import Link from 'next/link'
+
+const geistSans = Geist({
+  variable: '--font-geist-sans',
+  subsets: ['latin'],
+});
+
+const geistMono = Geist_Mono({
+  variable: '--font-geist-mono',
+  subsets: ['latin'],
+});
+
+export const metadata: Metadata = {
+  title: 'Next.js Repetition',
+  description: 'Next app',
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  return (
+    <html lang="en">
+      <body
+      className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+        <header className="bg-slate-900 text-slate-100 h-20 w-full">
+          <Link href={"/about"}>About</Link>
+          <Link href={"/"}>Home</Link>
+        </header>
+          {children}
+      </body>
+    </html>
+  );
+}
